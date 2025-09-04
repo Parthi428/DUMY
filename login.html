@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Customer Login - Farm Mart</title>
+  <link rel="icon" href="asset/images/logo.jpg" type="image/png">
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background-color: #e6f4ea;
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background-color: #d9f2df;
+      padding: 10px 20px;
+    }
+
+    .logo-title {
+      display: flex;
+      align-items: center;
+    }
+
+    .logo-title img {
+      width: 40px;
+      height: 40px;
+      margin-right: 10px;
+    }
+
+    .logo-title span {
+      font-size: 24px;
+      font-weight: bold;
+      color: #2d572c;
+    }
+
+    .language-selector select {
+      padding: 6px;
+      font-size: 14px;
+      border-radius: 5px;
+      border: 1px solid #ccc;
+    }
+
+    .login-box {
+      background-color: white;
+      max-width: 400px;
+      margin: 80px auto;
+      padding: 30px;
+      border-radius: 10px;
+      box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+      border: 2px solid #2d572c;
+    }
+
+    .login-box h2 {
+      text-align: center;
+      color: #4caf50 ;
+    }
+
+    .login-box input[type="text"],
+    .login-box input[type="password"] {
+      width: 100%;
+      padding: 12px;
+      margin: 10px 0;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+    }
+
+    .login-box input[type="submit"] {
+      width: 100%;
+      padding: 12px;
+      background-color: #4caf50;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+
+    .login-box input[type="submit"]:hover {
+      background-color: #4caf50;
+    }
+
+    .signup-link {
+      text-align: center;
+      margin-top: 15px;
+    }
+
+    .signup-link a {
+      color: #4caf50;
+      text-decoration: none;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="logo-title">
+    <img src="logo.jpg" alt="Logo">
+    <span id="title">FARM MART</span>
+  </div>
+  <div class="language-selector">
+    <select id="language-select">
+      <option value="en">English</option>
+      <option value="ta">தமிழ்</option>
+      <option value="hi">हिन्दी</option>
+      <option value="te">తెలుగు</option>
+      <option value="kn">ಕನ್ನಡ</option>
+      <option value="ml">മലയാളം</option>
+    </select>
+  </div>
+</header>
+
+<div class="login-box">
+  <h2 id="login">Customer Login</h2>
+  <form>
+    <input type="text" placeholder="Username" required>
+    <input type="password" placeholder="Password" required>
+    <input type="submit" value="Login">
+  </form>
+  <div class="signup-link">
+    <span id="noaccount">Don't have an account? </span><a href="signupc.html" id="signup">Sign up</a>
+  </div>
+</div>
+
+<script>
+  const translations = {
+    en: {
+      title: "FARM MART",
+      login: "Customer Login",
+      noaccount: "Don't have an account? ",
+      signup: "Sign up"
+    },
+    ta: {
+      title: "ஃபார்ம் மார்ட்",
+      login: "வாடிக்கையாளர் உள்நுழைவு",
+      noaccount: "உங்களிடம் கணக்கு இல்லையா? ",
+      signup: "இங்கே பதிவு செய்யவும்"
+    },
+    hi: {
+       title: "फार्म मार्ट",
+      login: "ग्राहक लॉगिन",
+      noaccount: "खाता नहीं है? ",
+      signup: "यहां साइन अप करें"
+    },
+    te: {
+      title: "ఫార్మ్ మార్ట్",
+      login: "గ్రాహక లాగిన్",
+      noaccount: "ఖాతా లేదా? ",
+      signup: "ఇక్కడ సైన్ అప్ చేయండి"
+    },
+    kn: {
+      title: "ಫಾರ್ಮ್ ಮಾರ್ಟ್",
+      login: "ಗ್ರಾಹಕ ಲಾಗಿನ್",
+      noaccount: "ಖಾತೆ ಇಲ್ಲವೇ? ",
+      signup: "ಇಲ್ಲಿ ಸೈನ್ ಅಪ್ ಮಾಡಿ"
+    },
+    ml: {
+      title: "ഫാം മാർട്ട്",
+      login: "ഉപഭോക്തൃ ലോഗിൻ",
+      noaccount: "ഒരു അക്കൗണ്ട് ഇല്ലേ? ",
+      signup: "ഇവിടെ സൈൻ അപ്പ് ചെയ്യുക"
+    }
+  };
+
+  const langSelect = document.getElementById("language-select");
+  const updateLanguage = (lang) => {
+    document.getElementById("title").textContent = translations[lang].title;
+    document.getElementById("login").textContent = translations[lang].login;
+    document.getElementById("noaccount").textContent = translations[lang].noaccount;
+    document.getElementById("signup").textContent = translations[lang].signup;
+  };
+
+  langSelect.addEventListener("change", (e) => {
+    updateLanguage(e.target.value);
+  });
+
+  // Default
+  updateLanguage("en");
+</script>
+
+</body>
+</html>

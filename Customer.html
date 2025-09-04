@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Farm Mart - Fresh Vegetables</title>
+  <link rel="icon" href="asset/images/logo.jpg" type="image/png" />
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+    body {
+      background-color: #f3f9f4;
+      color: #333;
+    }
+    /* HEADER */
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 15px 30px;
+      background: #fff;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    .logo-section {
+      display: flex;
+      align-items: center;
+      flex: 1;
+    }
+    header img.logo {
+      height: 50px;
+      margin-right: 10px;
+    }
+    header h1 {
+      color: #2e7d32;
+      font-size: 26px;
+    }
+    .search-bar {
+      flex: 2;
+      display: flex;
+      justify-content: center;
+    }
+    .search-bar input {
+      width: 60%;
+      padding: 8px 15px;
+      border-radius: 20px;
+      border: 1px solid #ccc;
+      font-size: 14px;
+    }
+    .header-right {
+      flex: 1;
+      display: flex;
+      justify-content: flex-end;
+      align-items: center;
+      gap: 15px;
+    }
+    .header-link {
+      font-size: 15px;
+      color: #2e7d32;
+      text-decoration: none;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .header-link:hover {
+      text-decoration: underline;
+    }
+    .lang-select {
+      padding: 6px 10px;
+      border-radius: 5px;
+      border: 1px solid #ccc;
+      font-size: 14px;
+      background: #f0f8f1;
+    }
+    /* BANNER */
+    .banner {
+      width: 100%;
+      height: auto;
+      margin-bottom: 20px;
+    }
+    /* SECTION TITLE */
+    .section-title {
+      text-align: center;
+      font-size: 28px;
+      color: #2e7d32;
+      margin: 25px 0 10px;
+      font-weight: bold;
+    }
+    /* VEGETABLE GRID */
+    .veg-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 20px;
+      padding: 20px;
+    }
+    .veg-card {
+      background: #fff;
+      border-radius: 10px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.05);
+      text-align: center;
+      padding: 15px;
+      transition: transform 0.2s ease;
+    }
+    .veg-card:hover {
+      transform: translateY(-5px);
+    }
+    .veg-card img {
+      width: 100%;
+      height: 160px;
+      object-fit: cover;
+      border-radius: 10px;
+      margin-bottom: 10px;
+    }
+    .veg-card h3 {
+      font-size: 18px;
+      margin: 8px 0;
+      color: #333;
+    }
+    .veg-card .weight {
+      display: inline-block;
+      background: #ffeb3b;
+      padding: 4px 10px;
+      border-radius: 15px;
+      font-size: 13px;
+      margin: 5px 0;
+    }
+    .veg-card button {
+      margin-top: 10px;
+      background: #2e7d32;
+      color: #fff;
+      border: none;
+      padding: 8px 12px;
+      border-radius: 5px;
+      font-size: 14px;
+      cursor: pointer;
+    }
+    .veg-card button:hover {
+      background: #1b5e20;
+    }
+  </style>
+</head>
+<body>
+  <!-- HEADER -->
+  <header>
+    <div class="logo-section">
+      <img src="asset/images/logo.jpg" alt="Farm Mart Logo" class="logo">
+      <h1>Farm Mart</h1>
+    </div>
+
+    <div class="search-bar">
+      <input type="text" placeholder="Search for fresh vegetables...">
+    </div>
+
+    <div class="header-right">
+      <a href="#cart" class="header-link">🛒 My Cart</a>
+      <a href="#account" class="header-link">👤 Account</a>
+      <select class="lang-select">
+        <option value="en" selected>English</option>
+        <option value="hi">Hindi</option>
+        <option value="ta">Tamil</option>
+        <option value="ma">Malayalam</option>
+        <option value="ka">Kannadam</option>
+        <option value="te">Telugu</option>
+      </select>
+    </div>
+  </header>
+
+  <!-- BANNER -->
+  <img src="asset/images/main pg img.jpg" alt="Fresh Vegetables Banner" class="banner">
+  <style>
+  .banner-img {
+    width: 100%;
+    height: 120px; /* reduce this to make it smaller */
+    object-fit: cover; /* optional: ensures image doesn't stretch weirdly */
+  }
+</style>
+
+  <!-- SECTION TITLE -->
+  <div class="section-title">Buy Fresh Vegetables Directly from Farmers</div>
+
+  <!-- VEGETABLE LISTING -->
+  <div class="veg-grid">
+    <div class="veg-card">
+      <img src="potato.jpg" alt="Potato">
+      <h3>Potato</h3>
+      <div class="weight">1 kg</div>
+      <button>Add to Cart</button>
+    </div>
+
+    <div class="veg-card">
+      <img src="onion.jpg" alt="Onion">
+      <h3>Onion</h3>
+      <div class="weight">1 kg</div>
+      <button>Add to Cart</button>
+    </div>
+
+    <div class="veg-card">
+      <img src="tomato.jpg" alt="Tomato">
+      <h3>Tomato</h3>
+      <div class="weight">500 g</div>
+      <button>Add to Cart</button>
+    </div>
+
+    <div class="veg-card">
+      <img src="ginger.jpg" alt="Ginger">
+      <h3>Ginger</h3>
+      <div class="weight">250 g</div>
+      <button>Add to Cart</button>
+    </div>
+
+    <div class="veg-card">
+      <img src="ladiesfinger.jpg" alt="Ladies Finger">
+      <h3>Ladies Finger</h3>
+      <div class="weight">500 g</div>
+      <button>Add to Cart</button>
+    </div>
+
+    <div class="veg-card">
+      <img src="bottle gaurd.jpg" alt="Bottle Gourd">
+      <h3>Bottle Gourd</h3>
+      <div class="weight">1 pc</div>
+      <button>Add to Cart</button>
+    </div>
+
+    <div class="veg-card">
+      <img src="carrot.jpg" alt="Carrot">
+      <h3>Carrot</h3>
+      <div class="weight">500 g</div>
+      <button>Add to Cart</button>
+    </div>
+
+    <div class="veg-card">
+      <img src="brinjal.jpg" alt="Brinjal">
+      <h3>Brinjal</h3>
+      <div class="weight">500 g</div>
+      <button>Add to Cart</button>
+    </div>
+
+    <div class="veg-card">
+      <img src="Cabbage.jpg" alt="Cabbage">
+      <h3>Cabbage</h3>
+      <div class="weight">1 pc</div>
+      <button>Add to Cart</button>
+    </div>
+
+    <div class="veg-card">
+      <img src="spinach.jpg" alt="Spinach">
+      <h3>Spinach</h3>
+      <div class="weight">1 bunch</div>
+      <button>Add to Cart</button>
+    </div>
+  </div>
+</body>
+</html>

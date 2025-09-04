@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Farmer Login - Farm Mart</title>
+  <link rel="icon" href="asset/images/logo.jpg" type="image/png" />
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', sans-serif;
+      background-color: #e6f4ea;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 10px;
+    }
+
+    header {
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background-color: #d9f2df;
+      padding: 10px 20px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+    }
+
+    .logo-title {
+      display: flex;
+      align-items: center;
+    }
+
+    .logo-title img {
+      height: 40px;
+      margin-right: 10px;
+    }
+
+    .logo-title h1 {
+      font-size: 24px;
+      font-weight: bold;
+      color: #2e7d32;
+      margin: 0;
+    }
+
+    .language-selector {
+      display: flex;
+      align-items: center;
+    }
+
+    .language-selector select {
+      padding: 6px;
+      font-size: 14px;
+      border-radius: 6px;
+      border: 1px solid #ccc;
+      background-color: white;
+    }
+
+    .form-container {
+      margin-top: 20px;
+      background-color: #ffffff;
+      padding: 20px;
+      border-radius: 14px;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+      width: 100%;
+      max-width: 400px;
+      border: 2px solid #4caf50;
+    }
+
+    h2 {
+      text-align: center;
+      color: #2e7d32;
+      margin-bottom: 15px;
+      font-size: 22px;
+    }
+
+    label {
+      display: block;
+      margin-top: 10px;
+      color: #2e7d32;
+      font-weight: 500;
+      font-size: 14px;
+    }
+
+    input, textarea {
+      width: 100%;
+      padding: 8px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      font-size: 14px;
+      background-color: #f3fbf6;
+      margin-top: 4px;
+    }
+
+    button {
+      width: 100%;
+      padding: 10px;
+      margin-top: 15px;
+      background-color: #2e7d32;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      font-size: 15px;
+      cursor: pointer;
+    }
+
+    button[disabled] {
+      background-color: #a5d6a7;
+      cursor: not-allowed;
+    }
+
+    #otp-group {
+      display: none;
+    }
+
+    .info {
+      font-size: 13px;
+      margin-top: 6px;
+      color: #555;
+    }
+
+    .footer-text {
+      text-align: center;
+      margin-top: 12px;
+      font-size: 14px;
+      color: #4caf50;
+    }
+
+    .footer-text a {
+      color: #2e7d32;
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    @media (max-width: 500px) {
+      header {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .language-selector {
+        margin-top: 8px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="logo-title">
+      <img src="logo.jpg" alt="Farm Mart Logo">
+      <h1 id="title">FARM MART</h1>
+    </div>
+    <div class="language-selector">
+      <select id="languageSelect">
+        <option value="en">English</option>
+        <option value="ta">தமிழ்</option>
+        <option value="hi">हिन्दी</option>
+        <option value="ml">മലയാളം</option>
+        <option value="kn">ಕನ್ನಡ</option>
+        <option value="te">తెలుగు</option>
+      </select>
+    </div>
+  </header>
+
+  <div class="form-container">
+    <h2 data-key="formTitle">Farmer Login</h2>
+    <form id="farmerForm">
+      <label for="name" data-key="nameLabel">Name</label>
+      <input type="text" id="name" required>
+
+      <label for="address" data-key="addressLabel">Address</label>
+      <textarea id="address" rows="2" required></textarea>
+
+      <label for="phone" data-key="phoneLabel">Phone Number</label>
+      <input type="tel" id="phone" pattern="[6-9][0-9]{9}" required>
+
+      <label for="email" data-key="emailLabel">Email ID</label>
+      <input type="email" id="email" required>
+
+      <label for="aadhar" data-key="aadharLabel">Aadhaar Number</label>
+      <input type="text" id="aadhar" pattern="\d{12}" maxlength="12" required>
+
+      <button type="button" id="sendOtp" data-key="sendOtpBtn">Send OTP</button>
+
+      <div id="otp-group">
+        <label for="otp" data-key="otpLabel">Enter OTP</label>
+        <input type="text" id="otp" pattern="\d{4}" maxlength="4">
+        <button type="button" id="verifyOtp" disabled data-key="verifyOtpBtn">Verify OTP</button>
+        <div class="info" id="otp-info"></div>
+      </div>
+
+      <button type="submit" id="submitBtn" disabled data-key="submitBtn">Submit</button>
+    </form>
+    <div class="footer-text" data-key="signupText">
+      Don't have an account? <a href="signupf.html">Sign up</a>
+    </div>
+  </div>
+
+  <script>
+    const translations = {
+      en: {
+        formTitle: "Farmer Login",
+        nameLabel: "Name",
+        addressLabel: "Address",
+        phoneLabel: "Phone Number",
+        emailLabel: "Email ID",
+        aadharLabel: "Aadhaar Number",
+        sendOtpBtn: "Send OTP",
+        otpLabel: "Enter OTP",
+        verifyOtpBtn: "Verify OTP",
+        submitBtn: "Submit",
+        signupText: "Don't have an account? <a href='signupf.html'>Sign up</a>"
+      },
+      ta: {
+        formTitle: "விவசாயி உள்நுழைவு",
+        nameLabel: "பெயர்",
+        addressLabel: "முகவரி",
+        phoneLabel: "தொலைபேசி எண்",
+        emailLabel: "மின்னஞ்சல்",
+        aadharLabel: "ஆதார் எண்",
+        sendOtpBtn: "OTP அனுப்பு",
+        otpLabel: "OTP ஐ உள்ளிடவும்",
+        verifyOtpBtn: "OTP சரிபார்க்கவும்",
+        submitBtn: "சமர்ப்பிக்கவும்",
+        signupText: "கணக்கு இல்லையா? <a href='signupf.html'>பதிவு செய்யவும்</a>"
+      },
+      hi: {
+        formTitle: "किसान लॉगिन",
+        nameLabel: "नाम",
+        addressLabel: "पता",
+        phoneLabel: "फोन नंबर",
+        emailLabel: "ईमेल आईडी",
+        aadharLabel: "आधार नंबर",
+        sendOtpBtn: "OTP भेजें",
+        otpLabel: "OTP दर्ज करें",
+        verifyOtpBtn: "OTP सत्यापित करें",
+        submitBtn: "सबमिट करें",
+        signupText: "कोई खाता नहीं है? <a href='signupf.html'>साइन अप करें</a>"
+      },
+      ml: {
+        formTitle: "കർഷക ലോഗിൻ",
+        nameLabel: "പേര്",
+        addressLabel: "വിലാസം",
+        phoneLabel: "ഫോൺ നമ്പർ",
+        emailLabel: "ഇമെയിൽ ഐഡി",
+        aadharLabel: "ആധാർ നമ്പർ",
+        sendOtpBtn: "OTP അയയ്ക്കുക",
+        otpLabel: "OTP നൽകുക",
+        verifyOtpBtn: "OTP പരിശോധിക്കുക",
+        submitBtn: "സമർപ്പിക്കുക",
+        signupText: "അക്കൗണ്ട് ഇല്ലേ? <a href='signupf.html'>സൈൻ അപ്പ് ചെയ്യൂ</a>"
+      },
+      kn: {
+        formTitle: "ರೈತ ಲಾಗಿನ್",
+        nameLabel: "ಹೆಸರು",
+        addressLabel: "ವಿಳಾಸ",
+        phoneLabel: "ಫೋನ್ ಸಂಖ್ಯೆ",
+        emailLabel: "ಇಮೇಲ್ ಐಡಿ",
+        aadharLabel: "ಆಧಾರ್ ಸಂಖ್ಯೆ",
+        sendOtpBtn: "OTP ಕಳುಹಿಸಿ",
+        otpLabel: "OTP ನಮೂದಿಸಿ",
+        verifyOtpBtn: "OTP ಪರಿಶೀಲಿಸಿ",
+        submitBtn: "ಸಲ್ಲಿಸು",
+        signupText: "ಖಾತೆ ಇಲ್ಲವೇ? <a href='signupf.html'>ಸೈನ್ ಅಪ್ ಮಾಡಿ</a>"
+      },
+      te: {
+        formTitle: "రైతు లాగిన్",
+        nameLabel: "పేరు",
+        addressLabel: "చిరునామా",
+        phoneLabel: "ఫోన్ నెంబర్",
+        emailLabel: "ఇమెయిల్ ID",
+        aadharLabel: "ఆధార్ నెంబర్",
+        sendOtpBtn: "OTP పంపించండి",
+        otpLabel: "OTP నమోదు చేయండి",
+        verifyOtpBtn: "OTP ధృవీకరించండి",
+        submitBtn: "సబ్మిట్ చేయండి",
+        signupText: "ఖాతా లేనివారికి? <a href='signupf.html'>సైన్ అప్ చేయండి</a>"
+      }
+    };
+
+    document.getElementById("languageSelect").addEventListener("change", (e) => {
+      const lang = e.target.value;
+      const strings = translations[lang];
+      for (const key in strings) {
+        const elements = document.querySelectorAll(`[data-key="${key}"]`);
+        elements.forEach(el => {
+          if (key === "signupText") {
+            el.innerHTML = strings[key];
+          } else {
+            el.textContent = strings[key];
+          }
+        });
+      }
+    });
+
+    let generatedOtp = '';
+    const sendBtn = document.getElementById('sendOtp');
+    const verifyBtn = document.getElementById('verifyOtp');
+    const otpGroup = document.getElementById('otp-group');
+    const otpInput = document.getElementById('otp');
+    const otpInfo = document.getElementById('otp-info');
+    const submitBtn = document.getElementById('submitBtn');
+
+    sendBtn.addEventListener('click', () => {
+      const aadhaar = document.getElementById('aadhar').value;
+      if (!/^\d{12}$/.test(aadhaar)) {
+        alert('Please enter a valid 12-digit Aadhaar number.');
+        return;
+      }
+
+      generatedOtp = Math.floor(1000 + Math.random() * 9000).toString();
+      console.log('📲 OTP sent:', generatedOtp);
+      otpGroup.style.display = 'block';
+      sendBtn.disabled = true;
+      otpInfo.textContent = 'OTP sent! (Check console)';
+      verifyBtn.disabled = false;
+    });
+
+    otpInput.addEventListener('input', () => {
+      verifyBtn.disabled = otpInput.value.length !== 4;
+    });
+
+    verifyBtn.addEventListener('click', () => {
+      if (otpInput.value === generatedOtp) {
+        otpInfo.textContent = '✅ OTP Verified!';
+        otpInput.disabled = true;
+        verifyBtn.disabled = true;
+        submitBtn.disabled = false;
+      } else {
+        otpInfo.textContent = '❌ Incorrect OTP. Try again.';
+      }
+    });
+
+    document.getElementById('farmerForm').addEventListener('submit', function (e) {
+      e.preventDefault();
+      alert('✅ Form submitted successfully!');
+    });
+  </script>
+
+</body>
+</html>

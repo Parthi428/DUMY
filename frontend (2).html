@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Farm Mart</title>
+  <link rel="icon" href="logo.jpg" type="image/png" />
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background-color: #e6f4ea;
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background-color: #d9f2df;
+      padding: 10px 20px;
+    }
+
+    .logo-title {
+      display: flex;
+      align-items: center;
+    }
+
+    .logo-title img {
+      width: 40px;
+      height: 40px;
+      margin-right: 10px;
+    }
+
+    .logo-title span {
+      font-size: 24px;
+      font-weight: bold;
+      color: #2d572c;
+    }
+
+    .language-selector select {
+      padding: 6px;
+      font-size: 14px;
+      border-radius: 5px;
+      border: 1px solid #ccc;
+    }
+
+    .center-text {
+      text-align: center;
+      margin: 30px 0 10px;
+    }
+
+    .center-text h1 {
+      color: #2d572c;
+      font-size: 2.5rem;
+      margin: 0;
+    }
+
+    .center-text h3 {
+      color: #4caf50;
+      font-size: 1.3rem;
+      margin-top: 8px;
+    }
+
+    .options {
+      display: flex;
+      justify-content: center;
+      gap: 40px;
+      margin-top: 40px;
+    }
+
+    .box {
+      background: #ffffff;
+      border: 2px solid #2d572c;
+      border-radius: 15px;
+      width: 180px;
+      height: 230px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      text-align: center;
+      font-size: 1.2rem;
+      font-weight: bold;
+      color: #2d572c;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+      cursor: pointer;
+      transition: transform 0.2s, background 0.3s;
+      padding: 10px;
+      text-decoration: none;
+    }
+
+    .box:hover {
+      transform: scale(1.05);
+      background: #e8f5e9;
+    }
+
+    .box img {
+      width: 150px;
+      height: 190px;
+      border-radius: 12px;
+      object-fit: cover;
+    }
+
+    .label {
+      margin-top: 5px;
+    }
+
+    @media (max-width: 600px) {
+      .options {
+        flex-direction: column;
+        align-items: center;
+        gap: 20px;
+      }
+
+      .center-text h1 {
+        font-size: 2rem;
+      }
+
+      .center-text h3 {
+        font-size: 1rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="logo-title">
+      <img src="logo.jpg" alt="Logo" />
+      <span id="title">FARM MART</span>
+    </div>
+    <div class="language-selector">
+      <select id="language-select">
+        <option value="en">English</option>
+        <option value="ta">தமிழ்</option>
+        <option value="hi">हिन्दी</option>
+        <option value="te">తెలుగు</option>
+        <option value="kn">ಕನ್ನಡ</option>
+        <option value="ml">മലയാളം</option>
+      </select>
+    </div>
+  </header>
+
+  <div class="center-text">
+    <h1 id="welcome">WELCOME TO FARM MART</h1>
+    <h3 id="select">SELECT WHOM YOU ARE</h3>
+  </div>
+
+  <div class="options">
+    <a href="login.html" class="box">
+      <img src="customer.jpg" alt="Customer">
+      <div class="label" id="customer">CUSTOMER</div>
+    </a>
+    <a href="loginf.html" class="box">
+      <img src="farmer.jpg" alt="Farmer">
+      <div class="label" id="farmer">FARMER</div>
+    </a>
+  </div>
+
+  <script>
+    const translations = {
+      en: {
+        title: "FARM MART",
+        welcome: "WELCOME TO FARM MART",
+        select: "SELECT WHOM YOU ARE",
+        customer: "CUSTOMER",
+        farmer: "FARMER"
+      },
+      ta: {
+        title: "பண்ணை மார்ட்",
+        welcome: "பண்ணைய் மார்ட்டிற்கு வரவேற்கிறோம்",
+        select: "நீங்கள் யார் என்பதைத் தேர்ந்தெடுக்கவும்",
+        customer: "வாடிக்கையாளர்",
+        farmer: "விவசாயி"
+      },
+      hi: {
+        title: "फार्म मार्ट",
+        welcome: "फार्म मार्ट में आपका स्वागत है",
+        select: "कृपया अपनी भूमिका चुनें",
+        customer: "ग्राहक",
+        farmer: "किसान"
+      },
+      te: {
+        title: "ఫార్మ్ మార్ట్",
+        welcome: "ఫార్మ్ మార్ట్‌కి స్వాగతం",
+        select: "మీ పాత్రను ఎంచుకోండి",
+        customer: "గ్రాహకుడు",
+        farmer: "రైతు"
+      },
+      kn: {
+        title: "ಫಾರ್ಮ್ ಮಾರ್ಟ್",
+        welcome: "ಫಾರ್ಮ್ ಮಾರ್ಟ್ ಗೆ ಸುಸ್ವಾಗತ",
+        select: "ದಯವಿಟ್ಟು ನಿಮ್ಮ ಪಾತ್ರವನ್ನು ಆಯ್ಕೆಮಾಡಿ",
+        customer: "ಗ್ರಾಹಕ",
+        farmer: "ರೈತ"
+      },
+      ml: {
+        title: "ഫാം മാർട്ട്",
+        welcome: "ഫാം മാർട്ടിലേക്ക് സ്വാഗതം",
+        select: "ദയവായി നിങ്ങൾ ആരാണെന്ന് തിരഞ്ഞെടുക്കുക",
+        customer: "ഉപഭോക്താവ്",
+        farmer: "കർഷകൻ"
+      }
+    };
+
+    const langSelect = document.getElementById("language-select");
+    const updateLanguage = (lang) => {
+      document.getElementById("title").textContent = translations[lang].title;
+      document.getElementById("welcome").textContent = translations[lang].welcome;
+      document.getElementById("select").textContent = translations[lang].select;
+      document.getElementById("customer").textContent = translations[lang].customer;
+      document.getElementById("farmer").textContent = translations[lang].farmer;
+    };
+
+    langSelect.addEventListener("change", (e) => {
+      updateLanguage(e.target.value);
+    });
+
+    // Default
+    updateLanguage("en");
+    </script>
+
+</body>
+</html>
