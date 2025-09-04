@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Farm Mart</title>
+  <style>
+    body { margin:0; font-family: Arial, sans-serif; background:#f3f9f4; }
+    header { display:flex; justify-content:space-between; align-items:center; background:#d9f2df; padding:10px 20px; }
+    .logo { font-size:22px; font-weight:bold; color:#2d572c; }
+    .page { display:none; padding:20px; }
+    .active { display:block; }
+    .center { text-align:center; }
+    .options { display:flex; justify-content:center; gap:40px; margin-top:40px; }
+    .box { background:#fff; border:2px solid #2d572c; border-radius:12px; width:200px; height:220px;
+      display:flex; flex-direction:column; align-items:center; justify-content:center;
+      font-weight:bold; color:#2d572c; cursor:pointer; transition:.3s; }
+    .box:hover { transform:scale(1.05); background:#e8f5e9; }
+    .box img { width:120px; height:120px; border-radius:10px; margin-bottom:10px; }
+
+    /* Forms */
+    .form-container { background:#fff; padding:20px; border-radius:10px; box-shadow:0 4px 10px rgba(0,0,0,0.1); max-width:400px; margin:40px auto; border:2px solid #4caf50; }
+    .form-container h2 { text-align:center; color:#2d572c; margin-bottom:15px; }
+    .form-container input, .form-container textarea { width:100%; padding:10px; margin:8px 0; border-radius:6px; border:1px solid #ccc; background:#f9f9f9; }
+    .form-container button { width:100%; padding:10px; background:#2e7d32; color:white; border:none; border-radius:6px; cursor:pointer; }
+
+    /* Veg grids */
+    .veg-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:20px; padding:20px; }
+    .veg-card { background:#fff; border-radius:10px; padding:15px; text-align:center; box-shadow:0 2px 6px rgba(0,0,0,0.1); }
+    .veg-card img { width:100%; height:150px; object-fit:cover; border-radius:10px; }
+    .veg-card button { margin-top:10px; background:#2e7d32; color:white; border:none; padding:8px 12px; border-radius:5px; cursor:pointer; }
+
+    /* Popup modal */
+    .modal { display:none; position:fixed; z-index:100; left:0; top:0; width:100%; height:100%; background:rgba(0,0,0,0.5); }
+    .modal-content { background:#fff; margin:10% auto; padding:20px; border-radius:10px; width:90%; max-width:400px; }
+    .modal-content input, .modal-content button { width:100%; padding:10px; margin:8px 0; border-radius:6px; border:1px solid #ccc; }
+    .close { float:right; cursor:pointer; font-size:18px; }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="logo">🌱 FARM MART</div>
+  <div id="cartInfo">🛒 Cart: 0</div>
+</header>
+
+<!-- Home -->
+<section id="home" class="page active center">
+  <h1>WELCOME TO FARM MART</h1>
+  <h3>Select who you are</h3>
+  <div class="options">
+    <div class="box" onclick="showPage('clogin')"><img src="customer.jpg"><div>CUSTOMER</div></div>
+    <div class="box" onclick="showPage('flogin')"><img src="farmer.jpg"><div>FARMER</div></div>
+  </div>
+</section>
+
+<!-- Customer Login -->
+<section id="clogin" class="page">
+  <div class="form-container">
+    <h2>Customer Login</h2>
+    <form onsubmit="customerLogin(event)">
+      <input type="text" placeholder="Username" required>
+      <input type="password" placeholder="Password" required>
+      <button type="submit">Login</button>
+    </form>
+  </div>
+</section>
+
+<!-- Customer Shop -->
+<section id="cshop" class="page">
+  <h2 class="center">Buy Fresh Vegetables</h2>
+  <div class="veg-grid" id="custGrid"></div>
+</section>
+
+<!-- Farmer Login with OTP -->
+<section id="flogin" class="page">
+  <div class="form-container">
+    <h2>Farmer Login</h2>
+    <form id="farmerForm">
+      <input type="text" id="fname" placeholder="Name" required>
+      <textarea id="faddress" placeholder="Address" required></textarea>
+      <input type="tel" id="fphone" placeholder="Phone Number" pattern="[6-9][0-9]{9}" required>
+      <input type="email" id="femail" placeholder="Email" required>
+      <input type="text" id="faadhar" placeholder="Aadhaar Number" maxlength="12" required>
+      <button type="button" id="sendOtp">Send OTP</button>
+      <div id="otpArea" style="display:none">
+        <input type="text" id="otpInput" placeholder="Enter OTP" maxlength="4">
+        <button type="button" id="verifyOtp">Verify OTP</button>
+      </div>
+      <button type="submit" id="fsubmit" disabled>Submit</button>
+    </form>
+  </div>
+</section>
+
+<!-- Farmer Sell -->
+<section id="fsell" class="page">
+  <h2 class="center">Sell Vegetables</h2>
+  <div class="veg-grid" id="farmerGrid"></div>
+</section>
+
+<!-- Modal for selling -->
+<div id="popupForm" class="modal">
+  <div class="modal-content">
+    <span class="close" onclick="closeForm()">&times;</span>
+    <h3 id="formTitle">Sell</h3>
+    <form id="sellForm">
+      <input type="text" id="vegName" readonly>
+      <input type="text" placeholder="Farmer Name" required>
+      <input type="number" placeholder="Quantity (kg)" required>
+      <input type="number" placeholder="Price per kg (₹)" required>
+      <button type="submit">Submit</button>
+    </form>
+  </div>
+</div>
+
+<script>
+  const vegetables = [
+    {name:"Potato", unit:"1 kg", img:"potato.jpg"},
+    {name:"Onion", unit:"1 kg", img:"onion.jpg"},
+    {name:"Tomato", unit:"500 g", img:"tomato.jpg"},
+    {name:"Ginger", unit:"250 g", img:"ginger.jpg"},
+    {name:"Ladies Finger", unit:"500 g", img:"ladiesfinger.jpg"},
+    {name:"Bottle Gourd", unit:"1 pc", img:"bottle gaurd.jpg"},
+    {name:"Carrot", unit:"500 g", img:"carrot.jpg"},
+    {name:"Brinjal", unit:"500 g", img:"brinjal.jpg"},
+    {name:"Cabbage", unit:"1 pc", img:"Cabbage.jpg"},
+    {name:"Spinach", unit:"1 bunch", img:"spinach.jpg"}
+  ];
+
+  let marketItems = []; // farmer-added items
+  let cart=0;
+
+  function showPage(id) {
+    document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+  }
+
+  // Customer login
+  function customerLogin(e) {
+    e.preventDefault();
+    renderCustomerMarket();
+    showPage('cshop');
+  }
+
+  // Render customer shop
+  function renderCustomerMarket(){
+    let cust = document.getElementById("custGrid");
+    cust.innerHTML = "";
+
+    // Default veggies
+    vegetables.forEach(v=>{
+      cust.innerHTML += `<div class="veg-card"><img src="${v.img}"><h3>${v.name}</h3><p>${v.unit}</p><button onclick="addToCart()">Add to Cart</button></div>`;
+    });
+
+    // Farmer items
+    marketItems.forEach(m=>{
+      cust.innerHTML += `<div class="veg-card"><img src="${m.img}" alt="${m.name}"><h3>${m.name}</h3><p>${m.qty} kg</p><p>₹${m.price} per kg</p><button onclick="addToCart()">Add to Cart</button></div>`;
+    });
+  }
+
+  function addToCart() {
+    cart++;
+    document.getElementById("cartInfo").textContent="🛒 Cart: "+cart;
+    alert("✅ Item added to cart!");
+  }
+
+  // Farmer OTP
+  let otp="";
+  document.getElementById("sendOtp").onclick=function(){
+    let aadhaar=document.getElementById("faadhar").value;
+    if(!/^\d{12}$/.test(aadhaar)){alert("Enter valid 12-digit Aadhaar");return;}
+    otp=Math.floor(1000+Math.random()*9000).toString();
+    console.log("📲 OTP:",otp);
+    document.getElementById("otpArea").style.display="block";
+  }
+  document.getElementById("verifyOtp").onclick=function(){
+    if(document.getElementById("otpInput").value===otp){
+      alert("✅ OTP Verified!");
+      document.getElementById("fsubmit").disabled=false;
+    } else { alert("❌ Incorrect OTP"); }
+  }
+  document.getElementById("farmerForm").onsubmit=function(e){
+    e.preventDefault();
+    renderFarmerVeg();
+    showPage("fsell");
+  }
+
+  // Render farmer vegetables
+  function renderFarmerVeg() {
+    let farm = document.getElementById("farmerGrid");
+    farm.innerHTML="";
+    vegetables.forEach(v=>{
+      farm.innerHTML += `<div class="veg-card" onclick="openForm('${v.name}')"><img src="${v.img}"><h3>${v.name}</h3></div>`;
+    });
+  }
+
+  function openForm(veg){
+    document.getElementById("vegName").value=veg;
+    document.getElementById("formTitle").innerText="Sell: "+veg;
+    document.getElementById("popupForm").style.display="block";
+  }
+  function closeForm(){
+    document.getElementById("popupForm").style.display="none";
+  }
+  document.getElementById("sellForm").onsubmit=function(e){
+    e.preventDefault();
+    const veg = document.getElementById("vegName").value;
+    const qty = e.target.querySelector('input[placeholder="Quantity (kg)"]').value;
+    const price = e.target.querySelector('input[placeholder="Price per kg (₹)"]').value;
+
+    marketItems.push({ name: veg, qty: qty, price: price, img: "farmer_upload.jpg" });
+
+    closeForm();
+    alert("✅ Sell submitted and added to Customer Shop!");
+  }
+</script>
+
+</body>
+</html>
